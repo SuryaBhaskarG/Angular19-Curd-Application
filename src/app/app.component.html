@@ -1,0 +1,79 @@
+
+
+
+<!--
+
+<form #f="ngForm" (ngSubmit)="onSubmit(f)">
+  <input type="text" placeholder="User name" #username ngModel name="username"><br>
+  <input type="email" placeholder="User email" #useremail ngModel name="useremail"><br>
+  <input type="number" placeholder="User age" #userage ngModel name="userage"><br>
+  <button type="submit"> submit</button>
+</form>
+ to group form  ngform-->
+ <!-- to form control we ngModel -->
+
+
+
+
+
+
+<form [formGroup]="myFormReact" (ngSubmit)="onSubmitReact()">
+  <input type="text" placeholder="User name" formControlName="name"><br>
+
+  @if(myFormReact.get('name')?.invalid && myFormReact.get('name')?.touched)
+  {
+    <small style="color:red">
+      @if(myFormReact.get('name')?.errors?.['required'])
+      {
+       Name is required!
+      }
+       @if(myFormReact.get('name')?.errors?.['minlength'])
+      {
+       Name must be 5 char
+      }
+    </small>
+  }
+  <input type="email" placeholder="User email" formControlName="email"><br>
+    @if(myFormReact.get('email')?.invalid && myFormReact.get('email')?.touched)
+  {
+    <small style="color:red">
+      @if(myFormReact.get('email')?.errors?.['required'])
+      {
+       Name is required!
+      }
+       @if(myFormReact.get('email')?.errors?.['email'])
+      {
+       Name must be 5 char
+      }
+    </small>
+  }
+  <button type="submit" [disabled]="myFormReact.invalid"> submit</button>
+</form>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--
+<br><br><br><br><br><br><br><br><br><br>
+
+<ng-container *ngIf="isLoggedIn">
+  <p>Welcome back, Surya!</p>
+</ng-container><br>
+
+<div *ngIf="isLoggedIn">
+  <p>Welcome back, Surya!</p>
+</div>
+
+
+
+
+{{message}}-->
